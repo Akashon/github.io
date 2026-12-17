@@ -169,6 +169,66 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opaci
   body:after{display:none}
 }
 
+
+/* Final viewport and interaction fixes */
+@media (min-width:768px) and (max-width:1023px){
+  .navlinks{display:none!important}
+  .menu-btn{display:grid!important}
+  .navright>.btn{display:none!important}
+  .mobile-nav{position:absolute;top:var(--header);left:0;right:0;display:none;flex-direction:column;gap:14px;padding:18px 24px;background:var(--bg-primary);border-bottom:1px solid var(--border-gold)}
+  .mobile-nav.open{display:flex}
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(220px,.7fr);gap:26px}
+  .hero{min-height:690px}
+  .hero-copy .lead{font-size:15px}
+  .profile-card{max-width:260px}
+  .section-head{gap:24px}
+  .contact-panel{grid-template-columns:1fr 1fr}
+}
+@media (min-width:640px) and (max-width:767px){
+  .navlinks{display:none!important}
+  .menu-btn{display:grid!important}
+  .navright>.btn{display:none!important}
+  .mobile-nav.open{display:flex}
+  .hero-grid{grid-template-columns:1fr}
+  .profile-card{margin-inline:auto}
+  .projects-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:639px){
+  .navlinks{display:none!important}
+  .menu-btn{display:grid!important}
+  .navright>.btn{display:none!important}
+  .mobile-nav.open{display:flex}
+  .hero-grid{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns:1fr}
+  .contact-panel{grid-template-columns:1fr}
+  .section-head{display:block}
+  .capability-card,.capability-card:nth-child(n){position:relative;top:auto}
+  .ribbon-inner{gap:8px}
+  .ribbon-links{min-width:0}
+  .timeline-content{min-width:0}
+  .contact-link{overflow-wrap:anywhere}
+}
+@media (max-width:360px){
+  .wrap{width:calc(100% - 24px)}
+  .brand small{font-size:7px}
+  .hero{padding-top:104px}
+  h1{font-size:35px}
+  .actions{grid-template-columns:1fr}
+  .profile-card{max-width:230px}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html,body,a,button{cursor:none}
+  .cursor-follower,.cursor-follower-dot{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;border-radius:50%;will-change:transform;opacity:0}
+  .cursor-follower{width:34px;height:34px;border:1px solid rgba(215,172,97,.8);background:rgba(215,172,97,.055);box-shadow:0 0 24px rgba(215,172,97,.12);transition:width .18s ease,height .18s ease,border-color .18s ease,background .18s ease}
+  .cursor-follower-dot{width:5px;height:5px;background:#F5D48F;box-shadow:0 0 12px rgba(245,212,143,.9)}
+  .cursor-follower.is-visible,.cursor-follower-dot.is-visible{opacity:1}
+  .cursor-follower.is-hover{width:52px;height:52px;border-color:#F5D48F;background:rgba(215,172,97,.12)}
+}
+@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){
+  .cursor-follower,.cursor-follower-dot{display:none!important}
+  html,body,a,button{cursor:auto}
+}
+
 </style>
 </head>
 <body>
@@ -219,6 +279,21 @@ const modal=$('#caseStudyModal'),drawer=$('#caseStudyDrawer');function closeDraw
 const email='akashmokhle92@gmail.com';async function copyEmail(){try{await navigator.clipboard.writeText(email);$('#copyFeedback').textContent='EMAIL COPIED';$('#contactFeedback').textContent='Email address copied.'}catch(e){location.href='mailto:'+email;}}$('#copyEmail').addEventListener('click',copyEmail);$('#copyHeroEmail').addEventListener('click',copyEmail);
 $('#contactForm').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const subject=encodeURIComponent('Portfolio enquiry from '+d.get('name'));const body=encodeURIComponent('Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\n\n'+d.get('message'));location.href='mailto:'+email+'?subject='+subject+'&body='+body});
 const bar=$('#ribbonBar'),pct=$('#ribbonPct'),top=$('#scrollTopPill'),topPct=$('#scrollTopPct');let ticking=false;function updateScroll(){const max=document.documentElement.scrollHeight-innerHeight,p=max>0?scrollY/max:0;bar.style.width=(p*100)+'%';const v=String(Math.round(p*100)).padStart(2,'0')+'%';pct.textContent=v;topPct.textContent=v;top.classList.toggle('show',scrollY>450);let current='home';$$('main section[id]').forEach(s=>{if(scrollY>=s.offsetTop-180)current=s.id});$$('.navlinks a,.ribbon-links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current));ticking=false}addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(updateScroll);ticking=true}},{passive:true});updateScroll();top.addEventListener('click',()=>window.scrollTo({top:0,behavior:reduced?'auto':'smooth'}));
+// Visible custom cursor follower + soft pointer ambience (desktop only)
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduced){
+ const ring=document.createElement('span');ring.className='cursor-follower';ring.setAttribute('aria-hidden','true');
+ const dot=document.createElement('span');dot.className='cursor-follower-dot';dot.setAttribute('aria-hidden','true');
+ document.body.append(ring,dot);
+ let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y,dx=x,dy=y,raf=0;
+ const move=e=>{x=e.clientX;y=e.clientY;if(!raf)raf=requestAnimationFrame(render);ring.classList.add('is-visible');dot.classList.add('is-visible')};
+ function render(){rx+=(x-rx)*.22;ry+=(y-ry)*.22;dx+=(x-dx)*.55;dy+=(y-dy)*.55;ring.style.transform='translate3d('+(rx-17)+'px,'+(ry-17)+'px,0)';dot.style.transform='translate3d('+(dx-2.5)+'px,'+(dy-2.5)+'px,0)';raf=0;if(Math.abs(x-rx)+Math.abs(y-ry)>.2)raf=requestAnimationFrame(render)}
+ addEventListener('pointermove',move,{passive:true});
+ addEventListener('pointerdown',()=>ring.classList.add('is-hover'));
+ addEventListener('pointerup',()=>ring.classList.remove('is-hover'));
+ addEventListener('pointerleave',()=>{ring.classList.remove('is-visible');dot.classList.remove('is-visible')});
+ document.addEventListener('mouseover',e=>{if(e.target.closest('a,button,[role="button"]'))ring.classList.add('is-hover')});
+ document.addEventListener('mouseout',e=>{if(e.target.closest('a,button,[role="button"]'))ring.classList.remove('is-hover')});
+}
 // Subtle pointer-following gold ambience (desktop / precision pointers only)
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduced){
  let pointerFrame=0,lastX=0,lastY=0;
