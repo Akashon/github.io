@@ -495,4 +495,99 @@ $$('.luxury-card').forEach(card=>card.addEventListener('pointermove',e=>{const r
 if(!reduced&&window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);let lenis=null;if(window.Lenis){lenis=new Lenis({duration:1.05,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}gsap.utils.toArray('.reveal').forEach(el=>gsap.fromTo(el,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:.8,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}));gsap.utils.toArray('.section-thread').forEach(el=>gsap.to(el.querySelector('.thread-fill'),{width:'100%',ease:'none',scrollTrigger:{trigger:el,start:'top 80%',end:'bottom 30%',scrub:true}}));addEventListener('pagehide',()=>{if(lenis)lenis.destroy();ScrollTrigger.getAll().forEach(t=>t.kill())},{once:true})}else if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.08});$$('.reveal').forEach(el=>io.observe(el))}else $$('.reveal').forEach(el=>el.classList.add('visible'));
 })();
 </script>
+
+<!-- akash-responsive-hero-fix-v2 -->
+<style>
+/* Keep the delivery pipeline visible above the hero background and reserve its space. */
+#home{isolation:isolate;overflow:hidden}
+#home>.hero-grid{position:relative;z-index:2}
+#home>.workflow-scene{z-index:4!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:none}
+#home>.hero-index{position:relative;z-index:5}
+.workflow-scene{box-sizing:border-box;max-width:calc(100% - 28px);transform:translateX(-50%) rotateX(0deg) rotateY(0deg);transform-style:preserve-3d;backface-visibility:visible}
+.workflow-steps{grid-template-columns:repeat(5,minmax(0,1fr))}
+.workflow-node{overflow-wrap:anywhere}
+.hero-grid,.section-head,.about-grid,.capability-card,.projects-grid,.compact-projects,.timeline-item,.contact-panel{min-width:0}
+.projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.compact-projects{grid-template-columns:repeat(4,minmax(0,1fr))}
+.capability-card{grid-template-columns:minmax(190px,.7fr) minmax(0,1.3fr)}
+.contact-panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(min-width:1536px){
+ #home{min-height:920px;padding-bottom:245px}
+ #home>.workflow-scene{width:min(1280px,calc(100% - 112px));height:178px;bottom:30px}
+}
+@media(min-width:1280px) and (max-width:1535px){
+ #home{padding-bottom:235px}
+ #home>.workflow-scene{width:calc(100% - 88px);height:172px;bottom:26px}
+}
+@media(min-width:1024px) and (max-width:1279px){
+ #home{padding:150px 0 235px;min-height:850px}
+ #home>.hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:32px}
+ #home>.workflow-scene{width:calc(100% - 64px);height:168px;bottom:24px}
+ .navlinks{gap:9px}
+ .navlinks a{font-size:8px;letter-spacing:.02em}
+ .capability-card{grid-template-columns:180px minmax(0,1fr)}
+ .section{padding-block:92px}
+}
+@media(min-width:768px) and (max-width:1023px){
+ #home{min-height:850px;padding:132px 0 220px}
+ #home>.hero-grid{grid-template-columns:minmax(0,1fr) minmax(215px,.72fr);gap:24px}
+ #home>.workflow-scene{width:calc(100% - 48px);height:164px;bottom:22px;padding:12px}
+ .navlinks{display:none!important}
+ .menu-btn{display:grid!important}
+ .navright>.btn{display:none!important}
+ .mobile-nav.open{display:flex}
+ .capability-card{grid-template-columns:155px minmax(0,1fr);gap:16px}
+ .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .compact-projects{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .contact-panel{grid-template-columns:1fr 1fr}
+ .section{padding-block:82px}
+}
+@media(min-width:640px) and (max-width:767px){
+ #home{min-height:0;padding:118px 0 318px}
+ #home>.hero-grid{grid-template-columns:1fr;gap:28px}
+ #home>.workflow-scene{width:calc(100% - 40px);height:278px;bottom:20px;padding:13px}
+ .workflow-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .workflow-node{min-height:82px}
+ .workflow-node:last-child{grid-column:1/-1}
+ .workflow-track{display:none}
+ .about-grid,.contact-panel{grid-template-columns:1fr}
+ .capability-card{grid-template-columns:1fr}
+ .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .compact-projects{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:639px){
+ #home{min-height:0;padding:108px 0 338px}
+ #home>.hero-grid{grid-template-columns:minmax(0,1fr);gap:26px}
+ #home>.workflow-scene{width:calc(100% - 28px);height:300px;bottom:18px;padding:12px 10px}
+ .workflow-kicker{font-size:8px;letter-spacing:.08em}
+ .workflow-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
+ .workflow-node{min-height:86px}
+ .workflow-node b{font-size:8px}
+ .workflow-node small{font-size:7px}
+ .workflow-node:last-child{grid-column:1/-1}
+ .workflow-track{display:none}
+ .about-grid,.contact-panel{grid-template-columns:minmax(0,1fr)}
+ .facts{grid-template-columns:minmax(0,1fr)}
+ .capability-card{grid-template-columns:minmax(0,1fr);padding:18px}
+ .projects-grid{grid-template-columns:minmax(0,1fr)}
+ .compact-projects{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .timeline-item{grid-template-columns:22px minmax(0,1fr)}
+ .contact-link,.contact-form input,.contact-form textarea{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ .ribbon-links{overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+ .ribbon-links::-webkit-scrollbar{display:none}
+}
+@media(max-width:380px){
+ #home{padding-bottom:348px}
+ #home>.workflow-scene{height:310px}
+ .workflow-node{min-height:88px}
+ .compact-projects{grid-template-columns:minmax(0,1fr)}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ #home>.workflow-scene{will-change:transform}
+}
+@media(prefers-reduced-motion:reduce){
+ #home>.workflow-scene,.workflow-node,.workflow-track i{animation:none!important;transition:none!important}
+}
+</style>
+
 </body></html>
