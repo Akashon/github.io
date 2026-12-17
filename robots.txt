@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://githubio-akashon.vercel.app/sitemap.xml
